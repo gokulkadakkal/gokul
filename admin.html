@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Seller Console — 1-Click Meesho Order Helper</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316302b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f8f6f1' font-family='Georgia,serif' font-size='34' font-weight='700'%3EM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <span class="brand-name">Meesho Order Helper</span>
+          <span class="brand-sub">Private Mobile Seller Console</span>
+        </div>
+      </a>
+      <a class="chip-link" href="index.html">View Store →</a>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="pin-card" id="pinGate">
+      <h1 style="margin:0 0 6px;font-family:var(--font-display);font-size:24px;">Seller Login</h1>
+      <p style="margin:0 0 16px;font-size:13px;color:var(--ink-muted);">
+        Enter your Seller PIN (default in <code>config.js</code> is <strong>2027</strong>).
+      </p>
+      <div class="field" style="text-align:left;margin-bottom:10px;">
+        <label for="pinInput">Seller PIN</label>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN" />
+      </div>
+      <div class="field" style="text-align:left;margin-bottom:14px;">
+        <label for="secretInput">Apps Script Admin Secret (optional — for Google Sheet sync)</label>
+        <input id="secretInput" type="password" placeholder="Only if Google Sheet URL is set" />
+      </div>
+      <button type="button" class="btn-primary" id="unlockBtn">Open Console</button>
+    </div>
+
+    <div id="adminApp" style="display:none;">
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Total Orders</span><strong id="kpiTotal">0</strong></div>
+        <div class="kpi-card"><span>Pending Verify</span><strong id="kpiPending" style="color:var(--amber);">0</strong></div>
+        <div class="kpi-card"><span>Ordered (Meesho)</span><strong id="kpiOrdered" style="color:#6941c6;">0</strong></div>
+        <div class="kpi-card"><span>Est. Profit (Active)</span><strong id="kpiProfit" style="color:var(--green-dark);">₹0</strong></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="orders">Orders (1-Click)</button>
+        <button type="button" class="tab-btn" data-tab="products">My Meesho Links</button>
+      </div>
+
+      <section id="tabOrders">
+        <div class="cats" style="margin-bottom:12px;">
+          <button type="button" class="cat-btn active" data-status="all">All</button>
+          <button type="button" class="cat-btn" data-status="Pending Verify">Pending Verify</button>
+          <button type="button" class="cat-btn" data-status="Verified">Verified</button>
+          <button type="button" class="cat-btn" data-status="Ordered">Ordered</button>
+          <button type="button" class="cat-btn" data-status="Delivered">Delivered</button>
+          <button type="button" class="cat-btn" data-status="RTO">RTO</button>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button type="button" class="btn-mini" id="refreshOrdersBtn">↻ Refresh Orders</button>
+          <button type="button" class="btn-mini" id="exportCsvBtn">↓ Export CSV</button>
+          <button type="button" class="btn-mini" id="addSampleOrderBtn">+ Test Sample Order</button>
+        </div>
+
+        <div id="ordersList"></div>
+      </section>
+
+      <section id="tabProducts" style="display:none;">
+        <div class="verify-steps" style="margin-bottom:14px;">
+          <strong>Private Only:</strong> Paste each product's exact Meesho link and Meesho wholesale cost (with shipping) below. They are saved <u>only on your phone's browser</u> — never exposed to customers on your public site!
+        </div>
+        <div id="productsMapList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
